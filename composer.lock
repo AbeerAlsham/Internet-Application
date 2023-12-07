@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "128b2f54cd6f22f67b38ffc2e23a3eb3",
+    "content-hash": "602bba652e9bd11d054685b2b2f15fe6",
     "packages": [
         {
             "name": "ahmadvoid/simple-aop",
-            "version": "dev-master",
+            "version": "dev-main",
             "source": {
                 "type": "git",
-                "url": "https://github.com/ahmadvoid/simple-aop.git",
-                "reference": "f4f2db96487ee726ae0d1c2450da9afee3c7f173"
+                "url": "https://github.com/ahmadvoid/Laravel-AOP.git",
+                "reference": "16d8cb25fc35c65e45f29e13f8e2d0dfde71fd33"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ahmadvoid/simple-aop/zipball/f4f2db96487ee726ae0d1c2450da9afee3c7f173",
-                "reference": "f4f2db96487ee726ae0d1c2450da9afee3c7f173",
+                "url": "https://api.github.com/repos/ahmadvoid/Laravel-AOP/zipball/16d8cb25fc35c65e45f29e13f8e2d0dfde71fd33",
+                "reference": "16d8cb25fc35c65e45f29e13f8e2d0dfde71fd33",
                 "shasum": ""
             },
             "require": {
@@ -53,10 +53,10 @@
                 "laravel"
             ],
             "support": {
-                "issues": "https://github.com/ahmadvoid/simple-aop/issues",
-                "source": "https://github.com/ahmadvoid/simple-aop/tree/master"
+                "issues": "https://github.com/ahmadvoid/Laravel-AOP/issues",
+                "source": "https://github.com/ahmadvoid/Laravel-AOP/tree/main"
             },
-            "time": "2023-11-12T18:01:08+00:00"
+            "time": "2023-11-16T18:28:50+00:00"
         },
         {
             "name": "brick/math",
