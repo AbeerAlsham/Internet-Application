@@ -9,11 +9,6 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
-
-    public function __construct()
-    {
-
-    }
     public function index(Request $request)
     {
         $users = User::with(['files', 'groups'])->paginate(10);
@@ -39,10 +34,5 @@ class UserController extends Controller
     {
         $user->delete();
         return $this->noContentResponse('user deleted successfully');
-    }
-
-    public function test(Request $request)
-    {
-        dd(phpinfo());
-    }
+    }   
 }
