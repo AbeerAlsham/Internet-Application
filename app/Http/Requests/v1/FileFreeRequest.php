@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\v1;
 
-use App\Enum\FileStatusEnum;
+use App\Enums\FileStatusEnum;
 use App\Rules\FileStatusRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -29,7 +29,7 @@ class FileFreeRequest extends FormRequest
             'file_ids' => 'required|array',
             'file_ids.*' => [
                 'integer',
-                new FileStatusRule(FileStatusEnum::LOCKED)
+                new FileStatusRule(FileStatusEnum::LOCKED())
             ],
         ];
     }

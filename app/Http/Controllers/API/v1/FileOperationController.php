@@ -4,7 +4,7 @@ namespace App\Http\Controllers\API\v1;
 
 use App\Aspects\AtomicLock;
 use App\Aspects\Transactional;
-use App\Enum\FileStatusEnum;
+use App\Enums\FileStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\v1\FileCheckRequest;
 use App\Http\Requests\v1\FileFreeRequest;
@@ -31,7 +31,7 @@ class FileOperationController extends Controller
         }
 
         // Update the status of the files to locked
-        $files->update(['status' => FileStatusEnum::LOCKED]);
+        $files->update(['status' => FileStatusEnum::LOCKED()]);
 
         return $this->okResponse('files checked successfully');
     }
@@ -51,7 +51,7 @@ class FileOperationController extends Controller
         }
 
         // Update the status of the files to locked
-        $files->update(['status' => FileStatusEnum::FREE]);
+        $files->update(['status' => FileStatusEnum::FREE()]);
 
         return $this->okResponse('files unlocked successfully');
     }
