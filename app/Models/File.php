@@ -10,6 +10,7 @@ use WendellAdriel\Lift\Attributes\Cast;
 use WendellAdriel\Lift\Attributes\CreateRules;
 use WendellAdriel\Lift\Attributes\Fillable;
 use WendellAdriel\Lift\Attributes\Hidden;
+use WendellAdriel\Lift\Attributes\Immutable;
 use WendellAdriel\Lift\Attributes\Relations\BelongsTo;
 use WendellAdriel\Lift\Lift;
 
@@ -21,6 +22,7 @@ class File extends Model
 
     #[Fillable]
     #[CreateRules(['required'])]
+    #[Immutable]
     #[Cast('int')]
     public int $user_id;
 
@@ -34,6 +36,7 @@ class File extends Model
     public FileStatusEnum $status;
 
     #[Fillable]
+    #[Immutable]
     #[Cast('int')]
     public int $group_id;
 

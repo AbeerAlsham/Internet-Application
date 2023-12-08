@@ -9,6 +9,7 @@ use OwenIt\Auditing\Auditable;
 use WendellAdriel\Lift\Attributes\Cast;
 use WendellAdriel\Lift\Attributes\CreateRules;
 use WendellAdriel\Lift\Attributes\Fillable;
+use WendellAdriel\Lift\Attributes\Immutable;
 use WendellAdriel\Lift\Attributes\Relations\BelongsTo;
 use WendellAdriel\Lift\Attributes\Relations\BelongsToMany;
 use WendellAdriel\Lift\Attributes\Relations\HasMany;
@@ -32,6 +33,7 @@ class Group extends Model
     public string $description;
 
     #[Fillable]
+    #[Immutable]
     #[Cast('int')]
     public int $user_id;
 }
