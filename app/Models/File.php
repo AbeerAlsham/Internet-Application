@@ -5,10 +5,11 @@ namespace App\Models;
 use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
+use OwenIt\Auditing\Auditable;
 
 class File extends Model
 {
-    use Cacheable;
+    use Cacheable, Auditable;
 
     protected $hidden = ['path'];
     protected $appends = ['url'];
