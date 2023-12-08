@@ -6,9 +6,13 @@ use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use OwenIt\Auditing\Auditable;
+use WendellAdriel\Lift\Attributes\Cast;
+use WendellAdriel\Lift\Attributes\CreateRules;
+use WendellAdriel\Lift\Attributes\Fillable;
 use WendellAdriel\Lift\Attributes\Relations\BelongsTo;
 use WendellAdriel\Lift\Attributes\Relations\BelongsToMany;
 use WendellAdriel\Lift\Attributes\Relations\HasMany;
+use WendellAdriel\Lift\Attributes\UpdateRules;
 use WendellAdriel\Lift\Lift;
 
 #[HasMany(File::class, 'files')]
@@ -17,4 +21,17 @@ use WendellAdriel\Lift\Lift;
 class Group extends Model
 {
     use HasFactory, Cacheable, Auditable, Lift;
+
+    #[Fillable]
+    #[CreateRules(['required', 'string', 'max:255', 'min:3'])]
+    #[UpdateRules(['sometimes', 'unique:groups,title', 'max:255', 'min:3'])]
+    public string $title;
+
+    #[Fillable]
+    #[UpdateRules(['sometimes', 'string'])]
+    public string $description;
+
+    #[Fillable]
+    #[Cast('int')]
+    public int $user_id;
 }
