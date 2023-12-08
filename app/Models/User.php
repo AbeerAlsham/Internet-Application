@@ -5,21 +5,38 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use JetBrains\PhpStorm\Immutable;
 use Laravel\Sanctum\HasApiTokens;
+use WendellAdriel\Lift\Attributes\Cast;
+use WendellAdriel\Lift\Attributes\CreateRules;
+use WendellAdriel\Lift\Attributes\Fillable;
+use WendellAdriel\Lift\Attributes\Hidden;
+use WendellAdriel\Lift\Attributes\Relations\BelongsToMany;
+use WendellAdriel\Lift\Attributes\Relations\HasMany;
+use WendellAdriel\Lift\Lift;
 
+#[HasMany(File::class)]
+#[BelongsToMany(Group::class)]
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, Lift;
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array<int, string>
-     */
-    protected $hidden = [
-        'username',
-        'password',
-        'remember_token',
-    ];
+    #[Fillable]
+    #[CreateRules(['required', 'min:6', 'max:255', 'string'])]
+    public string $name;
 
+    #[Fillable, Immutable, Hidden]
+    #[CreateRules(['required', 'min:4', 'max:255', 'string', 'unique:users,username'])]
+    public string $username;
+
+    #[Fillable, Hidden]
+    #[CreateRules(['required', 'min:6', 'max:255'])]
+    public string $password;
+
+    #[Fillable, Cast('date')]
+    #[CreateRules(['sometimes', 'date'])]
+    public string $birthdate;
+
+    #[Hidden]
+    public string $remember_token;
 }
