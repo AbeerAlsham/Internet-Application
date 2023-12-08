@@ -10,6 +10,7 @@ use App\Http\Requests\v1\FileUpdateRequest;
 use App\Models\File;
 use App\Models\Group;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class FileController extends Controller
 {
@@ -24,9 +25,9 @@ class FileController extends Controller
         return $this->okResponse($files, 'Group Files retrieved successfully');
     }
 
-    public function show(Request $request, Group $group, File $file): \Illuminate\Http\JsonResponse
+    public function show(Request $request, Group $group, File $file): \Symfony\Component\HttpFoundation\BinaryFileResponse
     {
-        return $this->okResponse($file, 'File retrieved successfully');
+        return response()->file(storage_path($file->path));
     }
 
     #[SyncUser]
