@@ -4,9 +4,6 @@ namespace App\Http\Controllers\API\v1;
 
 use App\Aspects\SyncUser;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\v1\FileDestroyRequest;
-use App\Http\Requests\v1\FileStoreRequest;
-use App\Http\Requests\v1\FileUpdateRequest;
 use App\Models\File;
 use App\Models\Group;
 use Illuminate\Http\Request;
@@ -33,8 +30,6 @@ class FileController extends Controller
     #[SyncUser]
     public function store(Request $request, Group $group): \Illuminate\Http\JsonResponse
     {
-        $data = $request->validated();
-
         // store the file in the local disk under the files directory and return the path
         $data['path'] = $request->file('file')->store('files', 'local');
 
