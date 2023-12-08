@@ -20,3 +20,5 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 Route::apiResource('/users', 'App\Http\Controllers\userController');
 // Route::get('/users/{id}', 'App\Http\Controllers\userController@update');
+
+Route::get('test', [\App\Http\Controllers\API\v1\UserController::class, 'test']);

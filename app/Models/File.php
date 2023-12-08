@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 
 class File extends Model
 {
+    use Cacheable;
 
     protected $hidden = ['path'];
     protected $appends = ['url'];

@@ -6,6 +6,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Cache Relations
+    |--------------------------------------------------------------------------
+    |
+    | This option controls the cache functionality for relations accessed
+    | by reflection in the model that using trait Cacheable
+    | this would be benefit when production to set value to 'true'
+    |
+    */
+
+    'cache_relations' => env('CACHE_RELATIONS', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Default Cache Store
     |--------------------------------------------------------------------------
     |
@@ -15,7 +28,7 @@ return [
     |
     */
 
-    'default' => env('CACHE_DRIVER', 'file'),
+    'default' => env('CACHE_DRIVER', 'redis'),
 
     /*
     |--------------------------------------------------------------------------
@@ -77,6 +90,7 @@ return [
             'driver' => 'redis',
             'connection' => 'cache',
             'lock_connection' => 'default',
+            'client' => env('REDIS_CLIENT', 'predis'),
         ],
 
         'dynamodb' => [

@@ -40,4 +40,9 @@ class UserController extends Controller
         $user->delete();
         return $this->noContentResponse('user deleted successfully');
     }
+
+    public function test(Request $request)
+    {
+        dd(phpinfo());
+    }
 }
