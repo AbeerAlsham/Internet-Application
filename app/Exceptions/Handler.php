@@ -2,11 +2,16 @@
 
 namespace App\Exceptions;
 
+use App\Traits\ApiResponder;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Throwable;
 
 class Handler extends ExceptionHandler
 {
+    use ApiResponder;
     /**
      * A list of exception types with their corresponding custom log levels.
      *
@@ -45,6 +50,18 @@ class Handler extends ExceptionHandler
     {
         $this->reportable(function (Throwable $e) {
             //
+        });
+
+        $this->renderable(function (NotFoundHttpException $e, $request) {
+            return $this->notFoundResponse('Object Not Found');
+        });
+
+        $this->renderable(function (AuthorizationException $e, $request) {
+            return $this->forbiddenResponse('You are not authorized to apply this action');
+        });
+
+        $this->renderable(function (ValidationException $e, $request) {
+            return $this->badRequestResponse($e->validator->errors());
         });
     }
 }
