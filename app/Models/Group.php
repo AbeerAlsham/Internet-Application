@@ -42,4 +42,28 @@ class Group extends Model
     #[Immutable]
     #[Cast('int')]
     public int $user_id;
+
+    // number of changes applied on a file
+    public function getFileChangeReport(Group $group)
+    {
+        return $group->files()
+            ->withCount('audits')
+            ->get()
+            ->pluck('audits_count', 'id');
+    }
+
+    //  how many changes applied by each user in the group
+    public function getUserChangeReport(Group $group)
+    {
+        return $group->files()
+            ->with('audits')
+            ->get()
+            ->flatMap(function ($file) {
+                return $file->audits;
+            })
+            ->groupBy('user_id')
+            ->map(function ($audits, $userId) {
+                return count($audits);
+            });
+    }
 }

@@ -15,6 +15,7 @@ use App\Models\File;
 use App\Models\Group;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\JsonResponse;
 
 class FileController extends Controller
 {
@@ -23,7 +24,7 @@ class FileController extends Controller
         $this->authorizeResource(File::class,'file');
     }
 
-    public function index(Request $request, Group $group): \Illuminate\Http\JsonResponse
+    public function index(Request $request, Group $group): JsonResponse
     {
         $files = $group->files()->paginate(10);
 
@@ -36,7 +37,7 @@ class FileController extends Controller
     }
 
     #[SyncUser]
-    public function store(FileStoreRequest $request, Group $group): \Illuminate\Http\JsonResponse
+    public function store(FileStoreRequest $request, Group $group): JsonResponse
     {
         $data = $request->validated();
 
@@ -48,7 +49,7 @@ class FileController extends Controller
     }
 
     #[AtomicLock, Transactional]
-    public function destroy(Request $request, $id): \Illuminate\Http\JsonResponse
+    public function destroy(Request $request, $id): JsonResponse
     {
         $file = File::find($id)->sharedLock();
 
@@ -60,7 +61,7 @@ class FileController extends Controller
     }
 
     #[AtomicLock, Transactional]
-    public function check(FileCheckRequest $request, Group $group): \Illuminate\Http\JsonResponse
+    public function check(FileCheckRequest $request, Group $group): JsonResponse
     {
         $fileIds = $request->validated()['file_ids'];
 
@@ -68,11 +69,11 @@ class FileController extends Controller
 
         $files->update(['status' => FileStatusEnum::LOCKED()]);
 
-        return $this->okResponse('files checked successfully');
+        return $this->noContentResponse('files checked successfully');
     }
 
     #[AtomicLock, Transactional]
-    public function free(FileFreeRequest $request, Group $group): \Illuminate\Http\JsonResponse
+    public function free(FileFreeRequest $request, Group $group): JsonResponse
     {
         $fileIds = $request->validated()['file_ids'];
 
@@ -80,11 +81,11 @@ class FileController extends Controller
 
         $files->update(['status' => FileStatusEnum::FREE()]);
 
-        return $this->okResponse('files unlocked successfully');
+        return $this->noContentResponse('files unlocked successfully');
     }
 
     #[AtomicLock, Transactional]
-    public function commit(FileCommitRequest $request, Group $group, File $file): \Illuminate\Http\JsonResponse
+    public function commit(FileCommitRequest $request, Group $group, File $file): JsonResponse
     {
         Storage::disk('local')->delete($file->path);
 
@@ -92,6 +93,11 @@ class FileController extends Controller
 
         $file->update($data);
 
-        return $this->okResponse('files committed successfully');
+        return $this->noContentResponse('files committed successfully');
+    }
+
+    public function report(Request $request, Group $group, File $file): JsonResponse
+    {
+        return $this->okResponse($file->getFileUserChangeReport(), 'report prepared successfully');
     }
 }

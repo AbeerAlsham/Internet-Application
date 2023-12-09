@@ -57,4 +57,15 @@ class File extends Model
      * @var array
      */
     protected array $auditInclude = ['status'];
+
+    // Get the audits for the file and count changes by each user
+    public function getFileUserChangeReport()
+    {
+        return $this->audits()
+            ->get()
+            ->groupBy('user_id')
+            ->mapWithKeys(function ($audits, $userId) {
+                return [$userId => count($audits)];
+            });
+    }
 }

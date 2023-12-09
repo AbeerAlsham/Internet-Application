@@ -16,7 +16,7 @@ class UserController extends Controller
         return $this->okResponse($users, 'Users retrieved successfully');
     }
 
-    public function show(Request $request, User $user): \Illuminate\Http\JsonResponse
+    public function show(Request $request, User $user): JsonResponse
     {
         $authUserId = auth()->id();
 
