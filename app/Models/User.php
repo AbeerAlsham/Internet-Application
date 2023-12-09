@@ -50,4 +50,20 @@ class User extends Authenticatable
             $query->where('users.id', $otherUserId);
         });
     }
+    public static function boot()
+    {
+        parent::boot();
+
+        static::deleting(function ($user) {
+           
+            if ($user->files()->where('status', '!=', 'free')->exists()) {
+
+                return false;
+            }
+            
+            foreach ($user->files as $file) {
+                Storage::delete($file->path);
+            }
+        });
+    }
 }
