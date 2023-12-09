@@ -43,4 +43,11 @@ class User extends Authenticatable
 
     #[Hidden]
     public string $remember_token;
+
+    public function scopeWithSharedGroups($query, $otherUserId)
+    {
+        return $query->whereHas('groups.users', function ($query) use ($otherUserId) {
+            $query->where('users.id', $otherUserId);
+        });
+    }
 }

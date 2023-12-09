@@ -18,6 +18,10 @@ class UserController extends Controller
 
     public function show(Request $request, User $user): \Illuminate\Http\JsonResponse
     {
-        return $this->okResponse($user, 'User retrieved successfully');
+        $authUserId = auth()->id();
+
+        $userWithSharedGroups = User::withSharedGroups($authUserId)->find($user->id);
+
+        return $this->okResponse($userWithSharedGroups, 'User with shared groups retrieved successfully');
     }
 }
