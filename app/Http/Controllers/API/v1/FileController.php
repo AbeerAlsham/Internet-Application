@@ -13,15 +13,15 @@ use App\Http\Requests\v1\FileFreeRequest;
 use App\Http\Requests\v1\FileStoreRequest;
 use App\Models\File;
 use App\Models\Group;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Http\JsonResponse;
 
 class FileController extends Controller
 {
     public function __construct()
     {
-        $this->authorizeResource(File::class,'file');
+        $this->authorizeResource(File::class, 'file');
     }
 
     public function index(Request $request, Group $group): JsonResponse
@@ -87,6 +87,7 @@ class FileController extends Controller
     #[AtomicLock, Transactional]
     public function commit(FileCommitRequest $request, Group $group, File $file): JsonResponse
     {
+        $data = $request->validated();
         Storage::disk('local')->delete($file->path);
 
         $data['path'] = $request->file('file')->store('files', 'local');
@@ -96,8 +97,5 @@ class FileController extends Controller
         return $this->noContentResponse('files committed successfully');
     }
 
-    public function reportUserChange(Request $request, Group $group, File $file): JsonResponse
-    {
-        return $this->okResponse($file->getFileUserChangeReport(), 'report prepared successfully');
-    }
+   
 }

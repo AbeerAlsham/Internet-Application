@@ -13,8 +13,7 @@ class FilePolicy
 
     protected array $resourceAbilityMap = ['index' => 'viewAny', 'show' => 'view',
         'store' => 'create', 'update' => 'update',
-        'destroy' => 'delete', 'check' => 'check', 'free' => 'free', 'commit' => 'commit'];
-
+        'destroy' => 'delete'];
 
     public function viewAny(User $user, Group $group)
     {
@@ -41,18 +40,4 @@ class FilePolicy
         return $user->is($file->creator);
     }
 
-    public function free(User $user, Group $group)
-    {
-
-    }
-
-    public function commit(User $user,Group $group,File $file )
-    {
-
-    }
-
-    public function check(User $user, Group $group)
-    {
-
-    }
 }
