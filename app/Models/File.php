@@ -11,6 +11,7 @@ use WendellAdriel\Lift\Attributes\CreateRules;
 use WendellAdriel\Lift\Attributes\Fillable;
 use WendellAdriel\Lift\Attributes\Hidden;
 use WendellAdriel\Lift\Attributes\Immutable;
+use WendellAdriel\Lift\Attributes\PrimaryKey;
 use WendellAdriel\Lift\Attributes\Relations\BelongsTo;
 use WendellAdriel\Lift\Lift;
 
@@ -19,6 +20,9 @@ use WendellAdriel\Lift\Lift;
 class File extends Model
 {
     use Cacheable, Auditable, Lift;
+
+    #[PrimaryKey]
+    public int $id;
 
     #[Fillable]
     #[CreateRules(['required'])]

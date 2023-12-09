@@ -10,9 +10,11 @@ use WendellAdriel\Lift\Attributes\Cast;
 use WendellAdriel\Lift\Attributes\CreateRules;
 use WendellAdriel\Lift\Attributes\Fillable;
 use WendellAdriel\Lift\Attributes\Immutable;
+use WendellAdriel\Lift\Attributes\PrimaryKey;
 use WendellAdriel\Lift\Attributes\Relations\BelongsTo;
 use WendellAdriel\Lift\Attributes\Relations\BelongsToMany;
 use WendellAdriel\Lift\Attributes\Relations\HasMany;
+use WendellAdriel\Lift\Attributes\Rules;
 use WendellAdriel\Lift\Attributes\UpdateRules;
 use WendellAdriel\Lift\Lift;
 
@@ -23,9 +25,13 @@ class Group extends Model
 {
     use HasFactory, Cacheable, Auditable, Lift;
 
+    #[PrimaryKey]
+    public int $id;
+
     #[Fillable]
-    #[CreateRules(['required', 'string', 'max:255', 'min:3'])]
-    #[UpdateRules(['sometimes', 'unique:groups,title', 'max:255', 'min:3'])]
+    #[Rules(['string', 'max:255', 'min:3'])]
+    #[CreateRules(['required'])]
+    #[UpdateRules(['sometimes', 'unique:groups,title'])]
     public string $title;
 
     #[Fillable]
