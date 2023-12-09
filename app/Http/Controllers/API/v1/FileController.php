@@ -96,7 +96,7 @@ class FileController extends Controller
         return $this->noContentResponse('files committed successfully');
     }
 
-    public function report(Request $request, Group $group, File $file): JsonResponse
+    public function reportUserChange(Request $request, Group $group, File $file): JsonResponse
     {
         return $this->okResponse($file->getFileUserChangeReport(), 'report prepared successfully');
     }

@@ -19,7 +19,7 @@ use WendellAdriel\Lift\Attributes\UpdateRules;
 use WendellAdriel\Lift\Lift;
 
 #[HasMany(File::class, 'files')]
-#[BelongsToMany(User::class, 'users')]
+#[BelongsToMany(User::class, 'members')]
 #[BelongsTo(User::class, 'creator')]
 class Group extends Model
 {
@@ -43,19 +43,27 @@ class Group extends Model
     #[Cast('int')]
     public int $user_id;
 
-    // number of changes applied on a file
-    public function getFileChangeReport(Group $group)
+    // Retrieve only the groups where the authenticated user is a member
+    public function scopeOfUser($query, $userId)
     {
-        return $group->files()
+        return $query->whereHas('users', function ($query) use ($userId) {
+            $query->where('users.id', $userId);
+        });
+    }
+
+    // number of changes applied on each file in the group
+    public function getFileChangeReport()
+    {
+        return $this->files()
             ->withCount('audits')
             ->get()
             ->pluck('audits_count', 'id');
     }
 
-    //  how many changes applied by each user in the group
-    public function getUserChangeReport(Group $group)
+    // how many changes applied by each user in the group on each file
+    public function getUserChangeReport()
     {
-        return $group->files()
+        return $this->files()
             ->with('audits')
             ->get()
             ->flatMap(function ($file) {
