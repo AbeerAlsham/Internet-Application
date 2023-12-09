@@ -31,7 +31,7 @@ class FileCommitRequest extends FormRequest
     {
 
         return [
-            'file' => ['.required', 'file', 'mimes:doc,docx,txt', 'max:10240'],
+            'file' => ['required', 'file', 'mimes:doc,docx,txt', 'max:10240'],
             $this->file->status => new FileStatusRule(FileStatusEnum::LOCKED()),
 
              $this->file->latestAudit()->user_id==auth()->id,
