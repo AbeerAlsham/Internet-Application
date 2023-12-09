@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Models\File;
+use App\Models\Group;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
@@ -10,7 +11,7 @@ class FilePolicy
 {
     use HandlesAuthorization;
 
-    protected $resourceAbilityMap = ['index' => 'viewAny', 'show' => 'view',
+    protected array $resourceAbilityMap = ['index' => 'viewAny', 'show' => 'view',
         'store' => 'create', 'update' => 'update',
         'destroy' => 'delete', 'check' => 'check', 'free' => 'free', 'commit' => 'commit'];
 
@@ -31,8 +32,8 @@ class FilePolicy
     }
 
     public function update(User $user, File $file)
-    {return $user->is($file->creator);
-
+    {
+        return $user->is($file->creator);
     }
 
     public function delete(User $user, File $file)
@@ -44,10 +45,12 @@ class FilePolicy
     {
 
     }
+
     public function commit(User $user,Group $group,File $file )
     {
 
     }
+
     public function check(User $user, Group $group)
     {
 

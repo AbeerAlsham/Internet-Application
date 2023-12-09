@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API\v1;
 use App\Aspects\SyncUser;
 use App\Aspects\Transactional;
 use App\Http\Controllers\Controller;
+use App\Models\Group;
 use Illuminate\Http\Request;
 
 class GroupController extends Controller
