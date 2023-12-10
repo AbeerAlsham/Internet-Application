@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use App\Enums\FileStatusEnum;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use WendellAdriel\Lift\Attributes\Immutable;
@@ -56,7 +57,7 @@ class User extends Authenticatable
 
         static::deleting(function ($user) {
            
-            if ($user->files()->where('status', '!=', 'free')->exists()) {
+            if ($user->files()->where('status', '!=', FileStatusEnum::FREE()->value)->exists()) {
 
                 return false;
             }
