@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\v1;
 
+use App\Models\User;
 use App\Rules\ValidCredentials;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -22,6 +23,7 @@ class LoginRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
+
     public function rules()
     {
         return [
@@ -29,4 +31,10 @@ class LoginRequest extends FormRequest
             'password' => ['required', 'min:4', 'max:255', new ValidCredentials],
         ];
     }
+
+    public function passedValidation()
+    {
+        $user = User::where('username', $this->username)->first();
+        $this->merge([
+            'user' => $user]);}
 }

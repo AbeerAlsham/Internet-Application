@@ -5,15 +5,15 @@ namespace App\Http\Controllers\API\v1;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\v1\LoginRequest;
 use App\Models\User;
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
     public function login(LoginRequest $request): JsonResponse
     {
-        $user = $request->user;
+       $user = $request->user;
 
         $token = $user->createToken('auth_token')->plainTextToken;
 
@@ -29,9 +29,10 @@ class AuthController extends Controller
 
     public function register(Request $request): JsonResponse
     {
+
         $request['password'] = Hash::make($request['password']);
 
-        $user = User::create($request);
+        $user = User::create($request->all());
 
         return $this->createdResponse($user, 'user registered successfully');
     }
@@ -45,4 +46,3 @@ class AuthController extends Controller
         return $this->noContentResponse('user account destroyed successfully');
     }
 }
-
