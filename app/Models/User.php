@@ -37,12 +37,12 @@ class User extends Authenticatable
     #[CreateRules(['required', 'min:6', 'max:255'])]
     public string $password;
 
-    #[Fillable, Cast('date')]
+    #[Fillable, Cast('date:Y-m-d')]
     #[CreateRules(['sometimes', 'date'])]
-    public string $birthdate;
+    public $birthdate;
 
     #[Hidden]
-    public string $remember_token;
+    public  $remember_token;
 
     public function scopeWithSharedGroups($query, $otherUserId)
     {
