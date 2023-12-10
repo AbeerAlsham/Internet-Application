@@ -23,19 +23,20 @@ class ValidCredentials implements Rule
 
         if ($user && Hash::check($value, $user->password)) {
            
-            return $user;
+            return true;
         }
 
-        return null;
+        return false;
     }
 
     /**
      * Get the validation error message.
      *
-     * @return string
+     * @return string 
      */
     public function message()
     {
         return 'Invalid credentials';
     }
 }
+ 
