@@ -9,23 +9,12 @@ use Illuminate\Support\Facades\Request;
 
 class ValidCredentials implements Rule
 {
-    /**
-     * Create a new rule instance.
-     *
-     * @return void
-     */
+    
     public function __construct()
     {
         //
     }
 
-    /**
-     * Determine if the validation rule passes.
-     *
-     * @param  string  $attribute
-     * @param  mixed  $value
-     * @return bool
-     */
     public function passes($attribute, $value)
     {
         // Assuming $attribute is 'password' and $value is the password input
@@ -33,7 +22,7 @@ class ValidCredentials implements Rule
         $user = User::where('username', $username)->first();
 
         if ($user && Hash::check($value, $user->password)) {
-            Request::merge(['user' => $user]);
+           
             return true;
         }
 
@@ -43,10 +32,11 @@ class ValidCredentials implements Rule
     /**
      * Get the validation error message.
      *
-     * @return string
+     * @return string 
      */
     public function message()
     {
         return 'Invalid credentials';
     }
 }
+ 

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use App\Enums\FileStatusEnum;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use WendellAdriel\Lift\Attributes\Immutable;
@@ -37,17 +38,33 @@ class User extends Authenticatable
     #[CreateRules(['required', 'min:6', 'max:255'])]
     public string $password;
 
-    #[Fillable, Cast('date')]
+    #[Fillable, Cast('date:Y-m-d')]
     #[CreateRules(['sometimes', 'date'])]
-    public string $birthdate;
+    public $birthdate;
 
     #[Hidden]
-    public string $remember_token;
+    public  $remember_token;
 
     public function scopeWithSharedGroups($query, $otherUserId)
     {
         return $query->whereHas('groups.users', function ($query) use ($otherUserId) {
             $query->where('users.id', $otherUserId);
+        });
+    }
+    public static function boot()
+    {
+        parent::boot();
+
+        static::deleting(function ($user) {
+           
+            if ($user->files()->where('status', '!=', FileStatusEnum::FREE()->value)->exists()) {
+
+                return false;
+            }
+            
+            foreach ($user->files as $file) {
+                Storage::delete($file->path);
+            }
         });
     }
 }
