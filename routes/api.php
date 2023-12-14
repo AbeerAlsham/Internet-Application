@@ -28,4 +28,4 @@ Route::post('auth/register', [UserController::class, 'store']);
 Route::post('auth/login', [AuthController::class, 'login']);
 Route::post('auth/logout', [AuthController::class, 'logout']);
 
-Route::get('test', [UserController::class, 'test']);
+Route::get('test', [\App\Http\Controllers\API\v1\GroupController::class, 'test'])->middleware('auth:sanctum');

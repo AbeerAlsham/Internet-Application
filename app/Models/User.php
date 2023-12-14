@@ -39,7 +39,7 @@ class User extends Authenticatable
     public string $password;
 
     #[Fillable, Cast('date:Y-m-d')]
-    #[CreateRules(['sometimes', 'date'])]
+    #[CreateRules(['sometimes', 'date', 'nullable'])]
     public $birthdate;
 
     #[Hidden]
@@ -56,12 +56,12 @@ class User extends Authenticatable
         parent::boot();
 
         static::deleting(function ($user) {
-           
+
             if ($user->files()->where('status', '!=', FileStatusEnum::FREE()->value)->exists()) {
 
                 return false;
             }
-            
+
             foreach ($user->files as $file) {
                 Storage::delete($file->path);
             }
