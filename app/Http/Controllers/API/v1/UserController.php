@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\API\v1;
-
+use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
@@ -18,7 +18,7 @@ class UserController extends Controller
 
     public function show(Request $request, User $user): JsonResponse
     {
-        $authUserId = auth()->id();
+        $authUserId =auth('sanctum')->user()->id;
 
         $userWithSharedGroups = User::withSharedGroups($authUserId)->find($user->id);
 
