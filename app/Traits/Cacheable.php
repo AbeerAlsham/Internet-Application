@@ -50,7 +50,10 @@ trait Cacheable
         $relations = [];
         foreach ($this->getRelations() as $relation => $items) {
             foreach ($items as $item) {
+                if (is_object($item)) {
                 $relations[] = get_class($item);
+            }
+            
             }
         }
         return array_unique($relations);
