@@ -2,10 +2,11 @@
 
 namespace App\Models;
 
+use App\Traits\AuditAttribute;
 use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use OwenIt\Auditing\Auditable;
+use OwenIt\Auditing\Contracts\Auditable;
 use WendellAdriel\Lift\Attributes\Cast;
 use WendellAdriel\Lift\Attributes\CreateRules;
 use WendellAdriel\Lift\Attributes\Fillable;
@@ -21,9 +22,10 @@ use WendellAdriel\Lift\Lift;
 #[HasMany(File::class, 'files')]
 #[BelongsToMany(User::class, 'members')]
 #[BelongsTo(User::class, 'creator')]
-class Group extends Model
+class Group extends Model implements Auditable
 {
-    use HasFactory, Cacheable, Auditable, Lift;
+    use \OwenIt\Auditing\Auditable;
+    use HasFactory, Cacheable, AuditAttribute, Lift;
 
     #[PrimaryKey]
     public int $id;
@@ -43,10 +45,13 @@ class Group extends Model
     #[Cast('int')]
     public int $user_id;
 
+    protected $auditInclude = ['title', 'description'];
+
     // Retrieve only the groups where the authenticated user is a member
     public function scopeOfUser($query, $userId)
     {
-        return $query->whereHas('users', function ($query) use ($userId) {
+
+        return $query->whereHas('members', function ($query) use ($userId) {
             $query->where('users.id', $userId);
         });
     }
