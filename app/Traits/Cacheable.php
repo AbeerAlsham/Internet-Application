@@ -46,13 +46,20 @@ trait Cacheable
     }
 
     public function getRelatedModelClassNames(): array
-    {
-        $relations = [];
-        foreach ($this->getRelations() as $relation => $items) {
-            foreach ($items as $item) {
-                $relations[] = get_class($item);
-            }
-        }
-        return array_unique($relations);
-    }
+	{
+		$relations = [];
+		foreach ($this->getRelations() as $relation => $items) 
+		{
+			// Ensure $items is an array and contains objects
+			if (is_array($items)) {
+				foreach ($items as $item) {
+					// Check if $item is an object before using get_class
+					if (is_object($item)) {
+						$relations[] = get_class($item);
+					}
+				}
+			}
+		}
+		return array_unique($relations);
+	}
 }

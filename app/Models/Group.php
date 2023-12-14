@@ -17,11 +17,12 @@ use WendellAdriel\Lift\Attributes\Relations\HasMany;
 use WendellAdriel\Lift\Attributes\Rules;
 use WendellAdriel\Lift\Attributes\UpdateRules;
 use WendellAdriel\Lift\Lift;
+use OwenIt\Auditing\Contracts\Auditable as ContractAuditable;
 
 #[HasMany(File::class, 'files')]
 #[BelongsToMany(User::class, 'members')]
 #[BelongsTo(User::class, 'creator')]
-class Group extends Model
+class Group extends Model implements ContractAuditable
 {
     use HasFactory, Cacheable, Auditable, Lift;
 
