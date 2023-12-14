@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\API\v1\AuthController;
+use App\Http\Controllers\API\v1\GroupController;
 use App\Http\Controllers\API\v1\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -14,18 +15,29 @@ use Illuminate\Support\Facades\Route;
 | routes are loaded by the RouteServiceProvider within a group which
 | is assigned the "api" middleware group. Enjoy building your API!
 |
-*/
+ */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('test', function (Request $request) {
+        return $request->user();
+    });
+   
+    Route::get('users/{user}', [UserController::class, 'show']);
+    Route::prefix('groups')->group(function () {
+    Route::post('/', [GroupController::class, 'store']);
+    Route::get('/', [GroupController::class, 'index']);
+    Route::get('/{group}', [GroupController::class, 'show']);
+    Route::post('/{group}', [GroupController::class, 'update']);
+    Route::delete('/{group}', [GroupController::class, 'destroy']);
+    Route::delete('/{group}/users/{user}', [GroupController::class, 'removeUser']);
+    Route::post('/{group}/users/{user}', [GroupController::class, 'addUser']);
+    });
 });
 
-Route::apiResource('/users', 'App\Http\Controllers\userController');
-// Route::get('/users/{id}', 'App\Http\Controllers\userController@update');
-
-
-Route::post('auth/register', [UserController::class, 'store']);
+Route::post('auth/register', [AuthController::class, 'register']);
 Route::post('auth/login', [AuthController::class, 'login']);
 Route::post('auth/logout', [AuthController::class, 'logout']);
+Route::post('auth/destroy', [AuthController::class, 'destroy']);
 
-Route::get('test', [UserController::class, 'test']);
+Route::get('users', [UserController::class, 'index']);
+Route::get('users/{user}', [UserController::class, 'show']);
