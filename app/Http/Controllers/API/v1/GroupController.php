@@ -26,7 +26,6 @@ class GroupController extends Controller
 
     public function show(Request $request, Group $group): \Illuminate\Http\JsonResponse
     {
-        return $this->okResponse($group->audits()->get(), 'good');
         $this->authorize('view', $group);
         return $this->okResponse(['group' => $group, 'members' => $group->members], 'group data retrieved successfully');
     }
@@ -54,7 +53,7 @@ class GroupController extends Controller
         $this->authorize('manage', $group);
         $group->delete();
 
-        return $this->noContentResponse('group object deleted successfully');
+        return $this->noContentResponse();
     }
 
     public function addUser(Request $request, Group $group, User $user): \Illuminate\Http\JsonResponse
@@ -70,7 +69,7 @@ class GroupController extends Controller
         $this->authorize('manage', $group);
         $group->members()->delete($user);
 
-        return $this->noContentResponse('group user removed successfully');
+        return $this->noContentResponse();
     }
 
     public function reportFileChangeCount(Request $request, Group $group): \Illuminate\Http\JsonResponse

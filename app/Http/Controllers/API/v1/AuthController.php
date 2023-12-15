@@ -43,6 +43,6 @@ class AuthController extends Controller
 
         $user->delete();
 
-        return $this->noContentResponse('user account destroyed successfully');
+        return $this->noContentResponse();
     }
 }

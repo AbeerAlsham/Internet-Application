@@ -57,7 +57,7 @@ class FileController extends Controller
 
         $file->delete();
 
-        return $this->noContentResponse('file deleted successfully from the group');
+        return $this->noContentResponse();
     }
 
     #[AtomicLock, Transactional]
@@ -69,7 +69,7 @@ class FileController extends Controller
 
         $files->update(['status' => FileStatusEnum::LOCKED()]);
 
-        return $this->noContentResponse('files checked successfully');
+        return $this->noContentResponse();
     }
 
     #[AtomicLock, Transactional]
@@ -81,7 +81,7 @@ class FileController extends Controller
 
         $files->update(['status' => FileStatusEnum::FREE()]);
 
-        return $this->noContentResponse('files unlocked successfully');
+        return $this->noContentResponse();
     }
 
     #[AtomicLock, Transactional]
@@ -94,8 +94,8 @@ class FileController extends Controller
 
         $file->update($data);
 
-        return $this->noContentResponse('files committed successfully');
+        return $this->noContentResponse();
     }
 
-   
+
 }

@@ -50,9 +50,9 @@ trait ApiResponder
         return $this->successResponse($data, $message, Response::HTTP_CREATED);
     }
 
-    public function noContentResponse(string $message = ''): JsonResponse
+    public function noContentResponse(): JsonResponse
     {
-        return $this->successResponse([], $message,Response::HTTP_NO_CONTENT);
+        return $this->successResponse([], null,Response::HTTP_NO_CONTENT);
     }
 
     public function badRequestResponse(string $message = ''): JsonResponse
