@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Traits\AuditAttribute;
 use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,6 +9,7 @@ use App\Traits\Auditable;
 use WendellAdriel\Lift\Attributes\Cast;
 use WendellAdriel\Lift\Attributes\CreateRules;
 use WendellAdriel\Lift\Attributes\Fillable;
+use WendellAdriel\Lift\Attributes\Hidden;
 use WendellAdriel\Lift\Attributes\Immutable;
 use WendellAdriel\Lift\Attributes\PrimaryKey;
 use WendellAdriel\Lift\Attributes\Relations\BelongsTo;
@@ -32,15 +32,16 @@ class Group extends Model
     #[Fillable]
     #[Rules(['string', 'max:255', 'min:3'])]
     #[CreateRules(['required'])]
-    #[UpdateRules(['sometimes', 'unique:groups,title'])]
+    #[Cast('string')]
+//    #[UpdateRules(['nullable', 'unique:groups,title'])]
     public string $title;
 
     #[Fillable]
     #[UpdateRules(['sometimes', 'string'])]
-    public string $description;
+    #[Cast('string')]
+    public ?string $description;
 
-    #[Fillable]
-    #[Immutable]
+    #[Fillable, Immutable, Hidden]
     #[Cast('int')]
     public int $user_id;
 

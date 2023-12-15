@@ -42,6 +42,7 @@ class GroupController extends Controller
 
     public function update(Request $request, Group $group): \Illuminate\Http\JsonResponse
     {
+//        dd($group->audits);
         $this->authorize('manage', $group);
         $group->update($request->all());
 

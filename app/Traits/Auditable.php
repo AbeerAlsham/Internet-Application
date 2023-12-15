@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Request;
 trait Auditable
 {
     // The attributes that should be audited.
-    protected array $auditableAttributes = [];
+//    protected array $auditableAttributes = [];
 
     // The events that should trigger an audit.
     protected array $auditableEvents = ['created', 'updated', 'deleted'];

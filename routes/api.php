@@ -34,7 +34,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/', [GroupController::class, 'store']);
         Route::get('/', [GroupController::class, 'index']);
         Route::get('/{group}', [GroupController::class, 'show']);
-        Route::post('/{group}', [GroupController::class, 'update']);
+        Route::put('/{group}', [GroupController::class, 'update']);
         Route::delete('/{group}', [GroupController::class, 'destroy']);
         Route::delete('/{group}/users/{user}', [GroupController::class, 'removeUser']);
         Route::post('/{group}/users/{user}', [GroupController::class, 'addUser']);
