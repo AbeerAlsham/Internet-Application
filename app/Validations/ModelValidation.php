@@ -29,9 +29,8 @@ abstract class ModelValidation
         // If the event is not delete, get the event rules
         if ($event != 'delete') {
             $eventRules = $this->{$event . 'Rules'}();
-
             // Merge the common rules with the event-specific rules
-            $rules = array_merge($rules, $eventRules);
+            $rules = array_merge_recursive($rules, $eventRules);
         }
 
         // Return the merged rules
