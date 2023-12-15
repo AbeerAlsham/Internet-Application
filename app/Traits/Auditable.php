@@ -63,7 +63,11 @@ trait Auditable
         if ($event == 'created') {
             $newValues = $this->getAuditableAttributes();
         } elseif ($event == 'updated') {
-            $oldValues = $this->getOriginal($this->auditableAttributes);
+            // Loop through the auditable attributes and get the original values.
+            $oldValues = [];
+            foreach ($this->auditableAttributes as $attribute) {
+                $oldValues[$attribute] = $this->getOriginal($attribute);
+            }
             $newValues = $this->getAuditableAttributes();
         } elseif ($event == 'deleted') {
             $oldValues = $this->getAuditableAttributes();
