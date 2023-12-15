@@ -16,7 +16,7 @@ class GroupController extends Controller
 
     public function index(Request $request): \Illuminate\Http\JsonResponse
     {
-        $this->authorize('viewAny');
+//        $this->authorize('viewAny');
         $groups = Group::ofUser(auth()->id())->get();
 
 //        $groups = Group::ofUser(auth('sanctum')->user()->id)->get();
@@ -26,6 +26,7 @@ class GroupController extends Controller
 
     public function show(Request $request, Group $group): \Illuminate\Http\JsonResponse
     {
+        return $this->okResponse($group->audits()->get(), 'good');
         $this->authorize('view', $group);
         return $this->okResponse(['group' => $group, 'members' => $group->members], 'group data retrieved successfully');
     }
@@ -42,7 +43,6 @@ class GroupController extends Controller
 
     public function update(Request $request, Group $group): \Illuminate\Http\JsonResponse
     {
-//        dd($group->audits);
         $this->authorize('manage', $group);
         $group->update($request->all());
 

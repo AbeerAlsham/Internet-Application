@@ -22,6 +22,12 @@ class Audit extends Model
         'tags',
     ];
 
+    protected $casts = [
+        'old_values' => 'array',
+        'new_values' => 'array',
+    ];
+
+
     // Get the auditable model that is associated with the audit.
     public function auditable(): MorphTo
     {

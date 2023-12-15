@@ -45,7 +45,15 @@ trait Auditable
     // Get the user that is associated with the audit.
     public function user()
     {
-        return $this->belongsTo($this->userModel, $this->userForeignKey);
+        return $this->belongsTo($this->userModel, $this->userForeignKey)->withDefault([
+            'name' => 'Unknown User',
+        ]);
+    }
+
+    // Get the auditable model that is associated with the audit.
+    public function auditable()
+    {
+        return $this->morphTo();
     }
 
     // Create an audit record for the model.
@@ -126,22 +134,15 @@ trait Auditable
     // Get the modified properties of the auditable model.
     public function getModified()
     {
-        // Decode the old and new values from JSON.
-        $oldValues = json_decode($this->old_values, true);
-        $newValues = json_decode($this->new_values, true);
+        // Use the array_diff_assoc() function to get the modified properties.
+        $modified = array_diff_assoc($this->new_values, $this->old_values);
 
-        // Initialize an empty array for the modified properties.
-        $modified = [];
-
-        // Loop through the new values and compare them with the old values.
-        foreach ($newValues as $key => $value) {
-            // If the value is different from the old value, add it to the modified array.
-            if (!array_key_exists($key, $oldValues) || $value != $oldValues[$key]) {
-                $modified[$key] = [
-                    'old' => $oldValues[$key] ?? null,
-                    'new' => $value,
-                ];
-            }
+        // Loop through the modified properties and add the old values.
+        foreach ($modified as $key => $value) {
+            $modified[$key] = [
+                'old' => $this->old_values[$key] ?? null,
+                'new' => $value,
+            ];
         }
 
         // Return the modified array.
