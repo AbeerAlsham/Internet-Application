@@ -28,7 +28,7 @@ return [
     |
     */
 
-    'default' => env('CACHE_DRIVER', 'predis'),
+    'default' => env('CACHE_DRIVER', 'redis'),
 
     /*
     |--------------------------------------------------------------------------

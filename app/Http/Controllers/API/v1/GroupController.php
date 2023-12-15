@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\File;
 use App\Models\Group;
 use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class GroupController extends Controller
@@ -15,13 +16,10 @@ class GroupController extends Controller
 
     public function index(Request $request): \Illuminate\Http\JsonResponse
     {
-<<<<<<< HEAD
         $this->authorize('viewAny');
         $groups = Group::ofUser(auth()->id())->get();
-=======
-        $this->authorize('viewAny', Group::class);
-        $groups = Group::ofUser(auth('sanctum')->user()->id)->get();
->>>>>>> ce626690a2ea8bc42229987fe1ddad77073127f4
+
+//        $groups = Group::ofUser(auth('sanctum')->user()->id)->get();
 
         return $this->okResponse($groups, 'Groups retrieved successfully');
     }
@@ -45,11 +43,7 @@ class GroupController extends Controller
     public function update(Request $request, Group $group): \Illuminate\Http\JsonResponse
     {
         $this->authorize('manage', $group);
-<<<<<<< HEAD
-        $group->update($request->toArray());
-=======
         $group->update($request->all());
->>>>>>> ce626690a2ea8bc42229987fe1ddad77073127f4
 
         return $this->okResponse($group, 'group object updated successfully');
     }
@@ -65,11 +59,7 @@ class GroupController extends Controller
     public function addUser(Request $request, Group $group, User $user): \Illuminate\Http\JsonResponse
     {
         $this->authorize('manage', $group);
-<<<<<<< HEAD
-        $group->users()->attach($user);
-=======
         $group->members()->attach($user);
->>>>>>> ce626690a2ea8bc42229987fe1ddad77073127f4
 
         return $this->createdResponse($group->members, 'user added successfully to the group');
     }
@@ -77,11 +67,7 @@ class GroupController extends Controller
     public function removeUser(Request $request, Group $group, User $user): \Illuminate\Http\JsonResponse
     {
         $this->authorize('manage', $group);
-<<<<<<< HEAD
-        $group->users()->delete($user);
-=======
         $group->members()->delete($user);
->>>>>>> ce626690a2ea8bc42229987fe1ddad77073127f4
 
         return $this->noContentResponse('group user removed successfully');
     }
@@ -96,16 +82,10 @@ class GroupController extends Controller
     {
         return $this->okResponse($group->getUserChangeReport(), 'report for number of changes applied by each user in the group on each file prepared successfully');
     }
-<<<<<<< HEAD
-    public function reportUserChange(Request $request, Group $group, File $file): \Illuminate\Http\JsonResponse
-    {
-        $this->authorize('manage', $group);
-        
-=======
+
     public function reportUserChange(Request $request, Group $group, File $file): JsonResponse
     {
         $this->authorize('manage', $group);
->>>>>>> ce626690a2ea8bc42229987fe1ddad77073127f4
         return $this->okResponse($file->getFileUserChangeReport(), 'report prepared successfully');
     }
 }
