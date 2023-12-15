@@ -55,7 +55,7 @@ trait ApiResponder
         return $this->successResponse([], null,Response::HTTP_NO_CONTENT);
     }
 
-    public function badRequestResponse(string $message = ''): JsonResponse
+    public function badRequestResponse($message = ''): JsonResponse
     {
         return $this->errorResponse($message, Response::HTTP_BAD_REQUEST);
     }

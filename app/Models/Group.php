@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Traits\Cacheable;
+use App\Traits\ValidatesModel;
+use App\Validations\GroupValidation;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Traits\Auditable;
@@ -24,22 +26,16 @@ use WendellAdriel\Lift\Lift;
 #[BelongsTo(User::class, 'creator')]
 class Group extends Model
 {
-    use HasFactory, Cacheable, Auditable, Lift;
+    use HasFactory, Cacheable, Auditable, Lift, ValidatesModel;
 
     #[PrimaryKey]
     public int $id;
 
     #[Fillable]
-    #[Rules(['string', 'max:255', 'min:3'])]
-    #[CreateRules(['required'])]
-    #[Cast('string')]
-//    #[UpdateRules(['nullable', 'unique:groups,title'])]
     public string $title;
 
     #[Fillable]
-    #[UpdateRules(['sometimes', 'string'])]
-    #[Cast('string')]
-    public ?string $description;
+    public string $description;
 
     #[Fillable, Immutable, Hidden]
     #[Cast('int')]
@@ -80,5 +76,10 @@ class Group extends Model
             ->map(function ($audits, $userId) {
                 return count($audits);
             });
+    }
+
+    public function rules()
+    {
+        return GroupValidation::class;
     }
 }

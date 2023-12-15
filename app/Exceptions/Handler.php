@@ -61,7 +61,7 @@ class Handler extends ExceptionHandler
         });
 
         $this->renderable(function (ValidationException $e, $request) {
-            return $this->badRequestResponse($e->validator->errors());
+            return $this->badRequestResponse($e->validator->errors()->toArray());
         });
     }
 }
