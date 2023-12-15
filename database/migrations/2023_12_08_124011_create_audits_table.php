@@ -13,27 +13,20 @@ class CreateAuditsTable extends Migration
      */
     public function up()
     {
-        $connection = config('audit.drivers.database.connection', config('database.default'));
-        $table = config('audit.drivers.database.table', 'audits');
-
-        Schema::connection($connection)->create($table, function (Blueprint $table) {
-
-            $morphPrefix = config('audit.user.morph_prefix', 'user');
-
-            $table->bigIncrements('id');
-            $table->string($morphPrefix . '_type')->nullable();
-            $table->unsignedBigInteger($morphPrefix . '_id')->nullable();
-            $table->string('event');
-            $table->morphs('auditable');
-            $table->text('old_values')->nullable();
-            $table->text('new_values')->nullable();
-            $table->text('url')->nullable();
-            $table->ipAddress('ip_address')->nullable();
-            $table->string('user_agent', 1023)->nullable();
-            $table->string('tags')->nullable();
+        Schema::create('audits', function (Blueprint $table) {
+            $table->id();
+            $table->string('user_id')->nullable(); // The user foreign key
+            $table->string('event'); // The event name
+            $table->morphs('auditable'); // The auditable model type and id
+            $table->text('old_values')->nullable(); // The old values of the auditable attributes
+            $table->text('new_values')->nullable(); // The new values of the auditable attributes
+            $table->text('url')->nullable(); // The request URL
+            $table->ipAddress('ip_address')->nullable(); // The request IP address
+            $table->string('user_agent', 1023)->nullable(); // The request user agent
+            $table->string('tags')->nullable(); // The custom tags for the audit
             $table->timestamps();
 
-            $table->index([$morphPrefix . '_id', $morphPrefix . '_type']);
+            $table->index(['auditable_id', 'auditable_type']); // Add an index for the auditable columns
         });
     }
 
@@ -44,9 +37,6 @@ class CreateAuditsTable extends Migration
      */
     public function down()
     {
-        $connection = config('audit.drivers.database.connection', config('database.default'));
-        $table = config('audit.drivers.database.table', 'audits');
-
-        Schema::connection($connection)->drop($table);
+        Schema::dropIfExists('audits');
     }
 }

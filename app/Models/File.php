@@ -3,9 +3,9 @@
 namespace App\Models;
 
 use App\Enums\FileStatusEnum;
+use App\Traits\Auditable;
 use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Model;
-use OwenIt\Auditing\Auditable;
 use WendellAdriel\Lift\Attributes\Cast;
 use WendellAdriel\Lift\Attributes\CreateRules;
 use WendellAdriel\Lift\Attributes\Fillable;
@@ -19,7 +19,7 @@ use WendellAdriel\Lift\Lift;
 #[BelongsTo(Group::class, 'group')]
 class File extends Model
 {
-    use Cacheable, Auditable, Lift;
+    use Cacheable, Lift, Auditable;
 
     #[PrimaryKey]
     public int $id;
@@ -44,19 +44,16 @@ class File extends Model
     #[Cast('int')]
     public int $group_id;
 
-    /**
-     * Should the timestamps be audited?
-     *
-     * @var bool
-     */
-    protected bool $auditTimestamps = true;
 
-    /**
-     * Attributes to include in the Audit.
-     *
-     * @var array
-     */
-    protected array $auditInclude = ['status'];
+    // The attributes that should be audited.
+    protected array $auditableAttributes = [
+        'status',
+    ];
+
+    // The events that should trigger an audit.
+    protected array $auditableEvents = [
+        'updated',
+    ];
 
     // Get the audits for the file and count changes by each user
     public function getFileUserChangeReport()

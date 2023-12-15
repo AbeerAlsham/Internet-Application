@@ -5,7 +5,7 @@ namespace App\Models;
 use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use OwenIt\Auditing\Auditable;
+use App\Traits\Auditable;
 use WendellAdriel\Lift\Attributes\Cast;
 use WendellAdriel\Lift\Attributes\CreateRules;
 use WendellAdriel\Lift\Attributes\Fillable;
@@ -17,12 +17,11 @@ use WendellAdriel\Lift\Attributes\Relations\HasMany;
 use WendellAdriel\Lift\Attributes\Rules;
 use WendellAdriel\Lift\Attributes\UpdateRules;
 use WendellAdriel\Lift\Lift;
-use OwenIt\Auditing\Contracts\Auditable as ContractAuditable;
 
 #[HasMany(File::class, 'files')]
 #[BelongsToMany(User::class, 'members')]
 #[BelongsTo(User::class, 'creator')]
-class Group extends Model implements ContractAuditable
+class Group extends Model
 {
     use HasFactory, Cacheable, Auditable, Lift;
 
@@ -43,6 +42,11 @@ class Group extends Model implements ContractAuditable
     #[Immutable]
     #[Cast('int')]
     public int $user_id;
+
+    // The attributes that should be audited.
+    protected array $auditableAttributes = [
+        'title', 'description',
+    ];
 
     // Retrieve only the groups where the authenticated user is a member
     public function scopeOfUser($query, $userId)

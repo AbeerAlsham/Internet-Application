@@ -22,7 +22,7 @@ class GroupPolicy
 
     public function view(User $user, Group $group)
     {
-        return $group->users()->contains($user);
+        return $group->members()->wherePivot('user_id', $user->id)->exists();
     }
 
     public function manage(User $user, Group $group)
