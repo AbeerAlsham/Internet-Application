@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\AuditAttribute;
 use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -51,7 +52,7 @@ class Group extends Model
     // Retrieve only the groups where the authenticated user is a member
     public function scopeOfUser($query, $userId)
     {
-        return $query->whereHas('users', function ($query) use ($userId) {
+        return $query->whereHas('members', function ($query) use ($userId) {
             $query->where('users.id', $userId);
         });
     }
