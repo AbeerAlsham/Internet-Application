@@ -40,12 +40,11 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/{group}/users/{user}', [GroupController::class, 'addUser']);
     });
 
-        Route::post('files/', [FileController::class, 'store']);
-        Route::get('/groups/{group}/files', [FileController::class, 'index']);
-        Route::get('/groups/{group}/files/{file}', [FileController::class, 'show']);
-        Route::delete('files/{file}', [FileController::class, 'destroy']);
-        Route::post('/groups/{group}/files', [FileController::class, 'free']);
-        Route::post('/groups/{group}/files/{file}', [FileController::class, 'commit']);
-        Route::post('/groups/{group}/files', [FileController::class, 'check']);
-
+    Route::post('groups/{group}/files', [FileController::class, 'store']);
+    Route::get('/groups/{group}/files', [FileController::class, 'index']);
+    Route::get('/groups/{group}/files/{file}', [FileController::class, 'show']);
+    Route::delete('files/{file}', [FileController::class, 'destroy']);
+    Route::post('/groups/{group}/files/free', [FileController::class, 'free']);
+    Route::post('/groups/{group}/files/{file}/commit', [FileController::class, 'commit']);
+    Route::post('/groups/{group}/files/check', [FileController::class, 'check']);
 });
