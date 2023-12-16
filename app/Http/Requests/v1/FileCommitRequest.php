@@ -3,7 +3,10 @@
 namespace App\Http\Requests\v1;
 
 use App\Enums\FileStatusEnum;
+use App\Models\File;
 use App\Rules\FileStatusRule;
+use App\Rules\IsSameValueRule;
+
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 
@@ -13,7 +16,6 @@ class FileCommitRequest extends FormRequest
     {
         // Assign the authenticated user's ID to the 'user_id' field
         $this->merge(['user_id' => auth('sanctum')->user()->id]);
-
         $this->merge(['File_id' => $this->route('file')->id]);
     }
     /**
@@ -33,13 +35,11 @@ class FileCommitRequest extends FormRequest
      */
     public function rules()
     {
-
+        $file = File::find($this->File_id)->first();
         return [
             'file' => ['required', 'file', 'mimes:doc,docx,txt', 'max:10240'],
-            'File_id' => new FileStatusRule(FileStatusEnum::LOCKED()),
-
-            //  $this->file->latestAudit()->user_id==$user_id,
-
+            'File_id' => [new FileStatusRule(FileStatusEnum::LOCKED())],
+        //   'user_id' => new IsSameValueRule($file->audits()->latest()->first()->user_id),
         ];
     }
 }

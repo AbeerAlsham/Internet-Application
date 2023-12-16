@@ -36,8 +36,8 @@ class File extends Model
     public string $path;
 
     #[Fillable]
-    #[Cast(FileStatusEnum::class)]
-    public FileStatusEnum $status;
+    // #[Cast(FileStatusEnum::class)]
+    public string $status;
 
     #[Fillable]
     #[Immutable]
@@ -51,9 +51,9 @@ class File extends Model
     ];
 
     // The events that should trigger an audit.
-    protected array $auditableEvents = [
-        'updated',
-    ];
+    // protected array $auditableEvents = [
+    //     'updated',
+    // ];
 
     // Get the audits for the file and count changes by each user
     public function getFileUserChangeReport()
