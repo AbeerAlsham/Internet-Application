@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\v1;
 
+use App\Enums\FileStatusEnum;
+use App\Rules\FileStatusRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 
@@ -10,7 +12,9 @@ class FileCommitRequest extends FormRequest
     protected function prepareForValidation()
     {
         // Assign the authenticated user's ID to the 'user_id' field
-        $this->merge(['user_id' => Auth::id()]);
+        $this->merge(['user_id' => auth('sanctum')->user()->id]);
+
+        $this->merge(['File_id' => $this->route('file')->id]);
     }
     /**
      * Determine if the user is authorized to make this request.
@@ -32,11 +36,9 @@ class FileCommitRequest extends FormRequest
 
         return [
             'file' => ['required', 'file', 'mimes:doc,docx,txt', 'max:10240'],
-            $this->file->status => new FileStatusRule(FileStatusEnum::LOCKED()),
+            'File_id' => new FileStatusRule(FileStatusEnum::LOCKED()),
 
-             $this->file->latestAudit()->user_id==auth()->id,
-
-           //  $this->file->audits()->first()->user_id==auth()->id
+            //  $this->file->latestAudit()->user_id==$user_id,
 
         ];
     }
