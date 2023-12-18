@@ -5,6 +5,9 @@ namespace App\Providers;
 use App\Models\File;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
+use App\Database\CacheConnection;
+use Illuminate\Database\Connection;
+
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -15,7 +18,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        $this->app->bind(Connection::class, CacheConnection::class);
     }
 
     /**
@@ -25,6 +28,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        Schema::defaultStringLength(191);
+        Connection::resolverFor('mysql', function ($connection, $database, $prefix, $config) {
+            return new CacheConnection($connection, $database, $prefix, $config);
+        });
     }
 }
