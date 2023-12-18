@@ -8,6 +8,8 @@ use App\Validations\GroupValidation;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Traits\Auditable;
+use App\Traits\RelationshipsTrait;
+use App\Traits\GetRelationships;
 use WendellAdriel\Lift\Attributes\Cast;
 use WendellAdriel\Lift\Attributes\CreateRules;
 use WendellAdriel\Lift\Attributes\Fillable;
@@ -20,6 +22,7 @@ use WendellAdriel\Lift\Attributes\Relations\HasMany;
 use WendellAdriel\Lift\Attributes\Rules;
 use WendellAdriel\Lift\Attributes\UpdateRules;
 use WendellAdriel\Lift\Lift;
+use App\Models\File;
 
 #[HasMany(File::class, 'files')]
 #[BelongsToMany(User::class, 'members')]
@@ -82,4 +85,11 @@ class Group extends Model
     {
         return GroupValidation::class;
     }
+
+    public function files(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(File::class);
+    }
+    
+
 }
