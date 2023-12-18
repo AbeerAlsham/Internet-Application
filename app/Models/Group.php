@@ -3,13 +3,14 @@
 namespace App\Models;
 
 use App\Traits\Cacheable;
+use App\Traits\Cacheable2;
 use App\Traits\ValidatesModel;
 use App\Validations\GroupValidation;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Traits\Auditable;
+use Illuminate\Support\Facades\Cache;
 use WendellAdriel\Lift\Attributes\Cast;
-use WendellAdriel\Lift\Attributes\CreateRules;
 use WendellAdriel\Lift\Attributes\Fillable;
 use WendellAdriel\Lift\Attributes\Hidden;
 use WendellAdriel\Lift\Attributes\Immutable;
@@ -17,8 +18,6 @@ use WendellAdriel\Lift\Attributes\PrimaryKey;
 use WendellAdriel\Lift\Attributes\Relations\BelongsTo;
 use WendellAdriel\Lift\Attributes\Relations\BelongsToMany;
 use WendellAdriel\Lift\Attributes\Relations\HasMany;
-use WendellAdriel\Lift\Attributes\Rules;
-use WendellAdriel\Lift\Attributes\UpdateRules;
 use WendellAdriel\Lift\Lift;
 
 #[HasMany(File::class, 'files')]
@@ -26,16 +25,16 @@ use WendellAdriel\Lift\Lift;
 #[BelongsTo(User::class, 'creator')]
 class Group extends Model
 {
-    use HasFactory, Cacheable, Auditable, Lift, ValidatesModel;
+    use HasFactory, Auditable, Lift, ValidatesModel, Cacheable;
 
     #[PrimaryKey]
     public int $id;
 
     #[Fillable]
-    public string $title;
+    public ?string $title;
 
     #[Fillable]
-    public string $description;
+    public ?string $description;
 
     #[Fillable, Immutable, Hidden]
     #[Cast('int')]
