@@ -3,10 +3,10 @@
 namespace App\Providers;
 
 use App\Database\CacheConnection;
-use App\Models\File;
 use Illuminate\Database\Connection;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
+
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -17,7 +17,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        $this->app->bind(Connection::class, CacheConnection::class);
     }
 
     /**

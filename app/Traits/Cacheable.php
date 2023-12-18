@@ -12,7 +12,7 @@ use ReflectionMethod;
 
 trait Cacheable
 {
-    protected $relatedModelsInstance = [];
+    protected array $relatedModelsInstance = [];
 
     public function __construct(array $attributes = [])
     {
@@ -77,7 +77,7 @@ trait Cacheable
      *
      * @var array
      */
-    protected static $availableRelations = [];
+    protected static array $availableRelations = [];
 
     /**
      * Gets the list of available relations for this model
@@ -85,7 +85,7 @@ trait Cacheable
      *
      * @return array
      */
-    public static function getAvailableRelations()
+    public static function getAvailableRelations(): array
     {
         return static::$availableRelations[static::class] ?? static::setAvailableRelations(
                 array_reduce(

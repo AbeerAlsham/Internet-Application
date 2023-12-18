@@ -16,4 +16,3 @@ class CacheableRegistry
         return in_array($table, static::$tables);
     }
 }
-

@@ -3,38 +3,36 @@
 namespace App\Models;
 
 use App\Traits\Cacheable;
-use App\Traits\Cacheable2;
 use App\Traits\ValidatesModel;
 use App\Validations\GroupValidation;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Traits\Auditable;
-use Illuminate\Support\Facades\Cache;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use WendellAdriel\Lift\Attributes\Cast;
 use WendellAdriel\Lift\Attributes\Fillable;
 use WendellAdriel\Lift\Attributes\Hidden;
 use WendellAdriel\Lift\Attributes\Immutable;
 use WendellAdriel\Lift\Attributes\PrimaryKey;
-use WendellAdriel\Lift\Attributes\Relations\BelongsTo;
-use WendellAdriel\Lift\Attributes\Relations\BelongsToMany;
-use WendellAdriel\Lift\Attributes\Relations\HasMany;
 use WendellAdriel\Lift\Lift;
 
-#[HasMany(File::class, 'files')]
-#[BelongsToMany(User::class, 'members')]
-#[BelongsTo(User::class, 'creator')]
+//#[HasMany(File::class, 'files')]
+//#[BelongsToMany(User::class, 'members')]
+//#[BelongsTo(User::class, 'creator')]
 class Group extends Model
 {
-    use HasFactory, Auditable, Lift, ValidatesModel, Cacheable;
+    use HasFactory, Cacheable, Auditable, Lift, ValidatesModel;
 
     #[PrimaryKey]
     public int $id;
 
     #[Fillable]
-    public ?string $title;
+    public string $title;
 
     #[Fillable]
-    public ?string $description;
+    public string $description;
 
     #[Fillable, Immutable, Hidden]
     #[Cast('int')]
@@ -80,5 +78,20 @@ class Group extends Model
     public function rules()
     {
         return GroupValidation::class;
+    }
+
+    public function files(): HasMany
+    {
+        return $this->hasMany(File::class);
+    }
+
+    public function members(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'members');
+    }
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 }
