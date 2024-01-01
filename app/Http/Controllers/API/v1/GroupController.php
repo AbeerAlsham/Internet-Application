@@ -16,10 +16,8 @@ class GroupController extends Controller
 
     public function index(Request $request): \Illuminate\Http\JsonResponse
     {
-//        $this->authorize('viewAny');
+        $this->authorize('viewAny', Group::class);
         $groups = Group::ofUser(auth()->id())->get();
-
-//        $groups = Group::ofUser(auth('sanctum')->user()->id)->get();
 
         return $this->okResponse($groups, 'Groups retrieved successfully');
     }
@@ -33,9 +31,9 @@ class GroupController extends Controller
     #[SyncUser, Transactional]
     public function store(Request $request): \Illuminate\Http\JsonResponse
     {
-        $request['user_id'] = auth('sanctum')->user()->id;
+        $request['user_id'] = auth()->id();
         $group = Group::create($request->all());
-        $group->members()->attach(auth('sanctum')->user());
+        $group->members()->attach(auth()->id());
 
         return $this->createdResponse($group, 'group object saved successfully');
     }
@@ -67,7 +65,7 @@ class GroupController extends Controller
     public function removeUser(Request $request, Group $group, User $user): \Illuminate\Http\JsonResponse
     {
         $this->authorize('manage', $group);
-        $group->members()->delete($user);
+        $group->members()->detach($user);
 
         return $this->noContentResponse();
     }

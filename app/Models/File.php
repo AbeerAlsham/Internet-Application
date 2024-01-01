@@ -59,7 +59,21 @@ class File extends Model
                 return [$userId => count($audits)];
             });
     }
+    public static function storeFiles(Group $group)
+    {
+        $file = request('file');
+        $name = $file->getClientOriginalName();
+        $filePath = 'files/' . $group->title;
 
+        if ($group->files()->where('path', $filePath . '/' . $name)->exists()) {
+            $uniqueFileName = md5(time()) . '_' . $name;
+        } else {
+            $uniqueFileName = $name;
+        }
+
+        return $atttributes['path'] = $file->storeAs($filePath, $uniqueFileName, 'local');
+
+    }
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class);
