@@ -87,7 +87,7 @@ class Group extends Model
 
     public function members(): BelongsToMany
     {
-        return $this->belongsToMany(User::class, 'members');
+        return $this->belongsToMany(User::class);
     }
 
     public function creator(): BelongsTo
