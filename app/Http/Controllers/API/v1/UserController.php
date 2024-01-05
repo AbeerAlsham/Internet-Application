@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Http\Controllers\API\v1;
-use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;

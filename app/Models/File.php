@@ -5,17 +5,17 @@ namespace App\Models;
 use App\Traits\Auditable;
 use App\Traits\Cacheable;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use WendellAdriel\Lift\Attributes\Cast;
 use WendellAdriel\Lift\Attributes\CreateRules;
 use WendellAdriel\Lift\Attributes\Fillable;
 use WendellAdriel\Lift\Attributes\Hidden;
 use WendellAdriel\Lift\Attributes\Immutable;
 use WendellAdriel\Lift\Attributes\PrimaryKey;
+use WendellAdriel\Lift\Attributes\Relations\BelongsTo;
 use WendellAdriel\Lift\Lift;
 
-//#[BelongsTo(User::class, 'creator')]
-//#[BelongsTo(Group::class, 'group')]
+#[BelongsTo(User::class, 'creator')]
+#[BelongsTo(Group::class, 'group')]
 class File extends Model
 {
     use Cacheable, Lift, Auditable;
@@ -58,15 +58,5 @@ class File extends Model
             ->mapWithKeys(function ($audits, $userId) {
                 return [$userId => count($audits)];
             });
-    }
-
-    public function creator(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
-
-    public function group(): BelongsTo
-    {
-        return $this->belongsTo(Group::class);
     }
 }
