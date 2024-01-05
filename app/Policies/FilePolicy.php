@@ -11,9 +11,9 @@ class FilePolicy
 {
     use HandlesAuthorization;
 
-    protected array $resourceAbilityMap = ['index' => 'viewAny', 'show' => 'view',
-        'store' => 'create', 'update' => 'update',
-        'destroy' => 'delete'];
+    // protected array $resourceAbilityMap = ['index' => 'viewAny', 'show' => 'view',
+    //     'store' => 'create', 'update' => 'update',
+    //     'destroy' => 'delete'];
 
     public function viewAny(User $user, Group $group)
     {
