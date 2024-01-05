@@ -32,7 +32,7 @@ class Group extends Model
     public string $title;
 
     #[Fillable]
-    public string $description;
+    public ?string $description;
 
     #[Fillable, Immutable, Hidden]
     #[Cast('int')]
