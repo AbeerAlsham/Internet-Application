@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use App\Enums\FileStatusEnum;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 use WendellAdriel\Lift\Attributes\Immutable;
 use WendellAdriel\Lift\Attributes\Cast;
@@ -48,7 +47,7 @@ class User extends Authenticatable
 
     public function scopeWithSharedGroups($query, $otherUserId)
     {
-        return $query->whereHas('groups.users', function ($query) use ($otherUserId) {
+        return $query->whereHas('groups.members', function ($query) use ($otherUserId) {
             $query->where('users.id', $otherUserId);
         });
     }
@@ -62,7 +61,7 @@ class User extends Authenticatable
             }
 
             foreach ($user->files as $file) {
-                Storage::delete($file->path);
+                unlink(storage_path('app/' . $file->path));
             }
         });
     }
