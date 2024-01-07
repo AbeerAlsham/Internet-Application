@@ -70,7 +70,7 @@ class Group extends Model
     // how many changes applied by each user in the group on each file
     public function getUserChangeReport()
     {
-        return $this->files()   
+        return $this->files()
             ->with('audits')
             ->get()
             ->flatMap(function ($file) {

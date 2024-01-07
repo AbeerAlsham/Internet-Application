@@ -4,6 +4,8 @@ namespace App\Models;
 
 use App\Traits\Auditable;
 use App\Traits\Cacheable;
+use App\Traits\ValidatesModel;
+use App\Validations\FileValidation;
 use Illuminate\Database\Eloquent\Model;
 use WendellAdriel\Lift\Attributes\Cast;
 use WendellAdriel\Lift\Attributes\CreateRules;
@@ -18,28 +20,24 @@ use WendellAdriel\Lift\Lift;
 #[BelongsTo(Group::class, 'group')]
 class File extends Model
 {
-    use Cacheable, Lift, Auditable;
+    use Cacheable, Lift, Auditable, ValidatesModel;
 
     #[PrimaryKey]
     public int $id;
 
     #[Fillable]
-    #[CreateRules(['required'])]
     #[Immutable]
     #[Cast('int')]
     public int $user_id;
 
     #[Hidden]
-    #[CreateRules(['required', 'string'])]
     #[Fillable]
     public string $path;
 
     #[Fillable]
-    #[CreateRules(['required', 'string'])]
     public string $file_name;
 
     #[Fillable]
-    // #[Cast(FileStatusEnum::class)]
     public string $status;
 
     #[Fillable]
@@ -62,5 +60,10 @@ class File extends Model
             ->mapWithKeys(function ($audits, $userId) {
                 return [$userId => count($audits)];
             });
+    }
+
+    public function rules()
+    {
+        return FileValidation::class;
     }
 }
