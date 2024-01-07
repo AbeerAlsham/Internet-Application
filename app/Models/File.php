@@ -35,6 +35,10 @@ class File extends Model
     public string $path;
 
     #[Fillable]
+    #[CreateRules(['required', 'string'])]
+    public string $file_name;
+
+    #[Fillable]
     // #[Cast(FileStatusEnum::class)]
     public string $status;
 

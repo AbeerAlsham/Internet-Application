@@ -17,6 +17,7 @@ return new class extends Migration {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('user_id');
             $table->string('path');
+            $table->string('file_name');
             $table->enum('status',FileStatusEnum::toValues())->default(FileStatusEnum::FREE()->value);
             $table->unsignedBigInteger('group_id');
 

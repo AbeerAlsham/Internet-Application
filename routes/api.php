@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Route;
 |
  */
 
+Route::get('test/groups',[GroupController::class, 'index']);
 Route::post('/auth/login', [AuthController::class, 'login']);
 Route::post('/auth/register', [AuthController::class, 'register']);
 
@@ -37,8 +38,11 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/{group}', [GroupController::class, 'show']);
         Route::post('/{group}', [GroupController::class, 'update']);
         Route::delete('/{group}', [GroupController::class, 'destroy']);
+        Route::get('/{group}/users', [GroupController::class, 'getUsers']);
         Route::delete('/{group}/users/{user}', [GroupController::class, 'removeUser']);
         Route::post('/{group}/users/{user}', [GroupController::class, 'addUser']);
+        Route::get('/{group}/report', [GroupController::class, 'reportFileChangeCount']);
+        Route::get('/{group}/{file}/report', [GroupController::class, 'reportUserChange']);
     });
 
     Route::post('groups/{group}/files', [FileController::class, 'store']);

@@ -30,8 +30,9 @@ trait Cacheable
 
         $loadedRelatedTables = CacheableRegistry::getRelated($this->getTable());
 
-        foreach ($loadedRelatedTables as $relatedTable) {
-            Cache::tags($relatedTable)->flush();
-        }
+        if($loadedRelatedTables)
+            foreach ($loadedRelatedTables as $relatedTable) {
+                Cache::tags($relatedTable)->flush();
+            }
     }
 }

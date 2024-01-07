@@ -25,6 +25,7 @@ class FileController extends Controller
         $files = $group->files()->paginate(10);
         return $this->okResponse($files, 'Group Files retrieved successfully');
     }
+
     #[Transactional]
     public function show(Request $request, Group $group, File $file): \Symfony\Component\HttpFoundation\BinaryFileResponse
     {
@@ -38,6 +39,7 @@ class FileController extends Controller
         $data = $request->validated();
         $data['user_id'] = auth()->user()->id;
         $data['path'] = $request->file('file')->store('files', 'local');
+        $data['file_name'] = $request->file('file')->getClientOriginalName();
         $group->files()->create($data);
 
         return $this->createdResponse($group, 'file created successfully in the group');

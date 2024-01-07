@@ -14,7 +14,7 @@ class GroupController extends Controller
 {
     public function index(Request $request): \Illuminate\Http\JsonResponse
     {
-        $this->authorize('viewAny', Group::class);
+        // $this->authorize('viewAny', Group::class);
         $groups = Group::ofUser(auth()->id())->get();
 
         return $this->okResponse($groups, 'Groups retrieved successfully');
@@ -50,6 +50,11 @@ class GroupController extends Controller
         $group->delete();
 
         return $this->noContentResponse();
+    }
+
+    public function getUsers(Request $request, Group $group)
+    {
+        return $this->okResponse($group->members, 'group users retrieved successfully');
     }
 
     public function addUser(Request $request, Group $group, User $user): \Illuminate\Http\JsonResponse

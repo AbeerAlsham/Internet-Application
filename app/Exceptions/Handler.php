@@ -5,7 +5,9 @@ namespace App\Exceptions;
 use App\Traits\ApiResponder;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Validation\UnauthorizedException;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Throwable;
 
@@ -57,6 +59,14 @@ class Handler extends ExceptionHandler
         });
 
         $this->renderable(function (AuthorizationException $e, $request) {
+            return $this->forbiddenResponse('You are not authorized to apply this action');
+        });
+
+        $this->renderable(function (UnauthorizedException $e, $request) {
+            return $this->forbiddenResponse('You are not authorized to apply this action');
+        });
+
+        $this->renderable(function (AccessDeniedHttpException $e, $request) {
             return $this->forbiddenResponse('You are not authorized to apply this action');
         });
 
