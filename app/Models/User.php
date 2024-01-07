@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use App\Enums\FileStatusEnum;
+use App\Traits\ValidatesModel;
+use App\Validations\UserValidation;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use WendellAdriel\Lift\Attributes\Immutable;
@@ -21,25 +23,21 @@ use WendellAdriel\Lift\Lift;
 #[BelongsToMany(Group::class)]
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable, Lift;
+    use HasApiTokens, HasFactory, Notifiable, Lift, ValidatesModel;
 
     #[PrimaryKey]
     public int $id;
 
     #[Fillable]
-    #[CreateRules(['required', 'min:6', 'max:255', 'string'])]
     public string $name;
 
     #[Fillable, Immutable, Hidden]
-    #[CreateRules(['required', 'min:4', 'max:255', 'string', 'unique:users,username'])]
     public string $username;
 
     #[Fillable, Hidden]
-    #[CreateRules(['required', 'min:6', 'max:255'])]
     public string $password;
 
     #[Fillable, Cast('date:Y-m-d')]
-    #[CreateRules(['sometimes', 'date', 'nullable'])]
     public $birthdate;
 
     #[Hidden]
@@ -64,5 +62,10 @@ class User extends Authenticatable
                 unlink(storage_path('app/' . $file->path));
             }
         });
+    }
+
+    public function rules()
+    {
+        return UserValidation::class;
     }
 }
