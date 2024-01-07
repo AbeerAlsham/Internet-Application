@@ -14,7 +14,6 @@ class GroupController extends Controller
 {
     public function index(Request $request): \Illuminate\Http\JsonResponse
     {
-        // $this->authorize('viewAny', Group::class);
         $groups = Group::ofUser(auth()->id())->get();
 
         return $this->okResponse($groups, 'Groups retrieved successfully');

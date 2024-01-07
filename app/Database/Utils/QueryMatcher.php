@@ -6,6 +6,15 @@ namespace App\Database\Utils;
 
 class QueryMatcher
 {
+    // a simple function to check select query if it acceptable or not
+    public static function checkQueryAcceptable($query)
+    {
+        // Convert the query to lowercase
+        $query = strtolower($query);
+
+        return !(strpos($query, "for update") !== false || strpos($query, "share mode") !== false);
+    }
+
     // a simple function to parse the query and get the table name
     public static function parseQuery($query): ?string
     {

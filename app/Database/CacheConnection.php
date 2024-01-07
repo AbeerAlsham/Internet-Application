@@ -11,25 +11,28 @@ class CacheConnection extends BaseConnection
 {
     public function select($query, $bindings = [], $useReadPdo = true)
     {
-        $tableName = QueryMatcher::parseQuery($query);
+        if (QueryMatcher::checkQueryAcceptable($query)) {
 
-        if (CacheableRegistry::isRegistered($tableName)) {
+            $tableName = QueryMatcher::parseQuery($query);
 
-            $relatedTables = QueryMatcher::parseQueryRelations($query);
+            if (CacheableRegistry::isRegistered($tableName)) {
 
-            CacheableRegistry::registerRelated($tableName, $relatedTables);
+                $relatedTables = QueryMatcher::parseQueryRelations($query);
 
-            $cacheKey = 'query:' . md5($query . serialize($bindings));
+                CacheableRegistry::registerRelated($tableName, $relatedTables);
 
-            if (Cache::tags($tableName)->has($cacheKey)) {
-                return Cache::tags($tableName)->get($cacheKey);
+                $cacheKey = 'query:' . md5($query . serialize($bindings));
+
+                if (Cache::tags($tableName)->has($cacheKey)) {
+                    return Cache::tags($tableName)->get($cacheKey);
+                }
+
+                $result = parent::select($query, $bindings, $useReadPdo);
+
+                Cache::tags($tableName)->forever($cacheKey, $result);
+
+                return $result;
             }
-
-            $result = parent::select($query, $bindings, $useReadPdo);
-
-            Cache::tags($tableName)->forever($cacheKey, $result);
-
-            return $result;
         }
 
         return parent::select($query, $bindings, $useReadPdo);

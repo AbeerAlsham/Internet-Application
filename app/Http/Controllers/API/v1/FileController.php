@@ -95,5 +95,4 @@ class FileController extends Controller
         $file->update($data);
         return $this->noContentResponse();
     }
-
 }
