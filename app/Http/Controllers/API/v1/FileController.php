@@ -91,7 +91,7 @@ class FileController extends Controller
     {
         $data = $request->validated();
         Storage::disk('local')->delete($file->path);
-        $data['path'] = $request->file('file')->store('files', 'local');
+        $data['path'] = $request->file('file')->storeAs('files', $file->file_name, 'local');
         $file->update($data);
         return $this->noContentResponse();
     }
