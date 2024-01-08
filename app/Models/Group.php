@@ -66,34 +66,6 @@ class Group extends Model
             });
     }
 
-
-    // how many changes applied by each user in the group on each file
-    public function getUserChangeReport()
-    {
-        return $this->files()
-            ->with('audits')
-            ->get()
-            ->flatMap(function ($file) {
-                return $file->audits->map(function ($audit) use ($file) {
-                    return [
-                        'user_id' => $audit->user_id,
-                        'file_id' => $file->id,
-                        'file_name' => $file->file_name,
-                        'audits_count' => 1
-                    ];
-                });
-            })
-            ->groupBy(['user_id', 'file_id'])
-            ->map(function ($audits, $keys) {
-                return [
-                    'user_id' => $keys[0],
-                    'file_id' => $keys[1],
-                    'file_name' => $audits->first()['file_name'],
-                    'audits_count' => $audits->sum('audits_count')
-                ];
-            });
-    }
-
     public function rules(): string
     {
         return GroupValidation::class;

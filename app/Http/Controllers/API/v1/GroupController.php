@@ -78,11 +78,6 @@ class GroupController extends Controller
         return $this->okResponse($group->getFileChangeReport(), 'report for number of changes applied on each file in the group prepared successfully');
     }
 
-    public function reportUserFileChangeCount(Request $request, Group $group): \Illuminate\Http\JsonResponse
-    {
-        return $this->okResponse($group->getUserChangeReport(), 'report for number of changes applied by each user in the group on each file prepared successfully');
-    }
-
     public function reportUserChange(Request $request, Group $group, File $file): JsonResponse
     {
         $this->authorize('manage', $group);
