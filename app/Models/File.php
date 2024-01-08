@@ -55,12 +55,17 @@ class File extends Model
     public function getFileUserChangeReport()
     {
         return $this->audits()
-            ->get()
+            ->with('user')
+            ->cursor()
             ->groupBy('user_id')
-            ->mapWithKeys(function ($audits, $userId) {
-                return [$userId => count($audits)];
+            ->map(function ($audits, $userId) {
+                return [
+                    'username' => $audits->first()->user->username,
+                    'count' => count($audits),
+                ];
             });
     }
+
 
     public function rules()
     {
