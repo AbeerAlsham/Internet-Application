@@ -6,19 +6,6 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Cache Relations
-    |--------------------------------------------------------------------------
-    |
-    | This option controls the cache functionality for relations accessed
-    | by reflection in the model that using trait Cacheable
-    | this would be benefit when production to set value to 'true'
-    |
-    */
-
-    'cache_relations' => env('CACHE_RELATIONS', false),
-
-    /*
-    |--------------------------------------------------------------------------
     | Default Cache Store
     |--------------------------------------------------------------------------
     |
@@ -119,6 +106,6 @@ return [
     |
     */
 
-    'prefix' => env('CACHE_PREFIX', Str::slug(env('APP_NAME', 'laravel'), '_').'_cache_'),
+    'prefix' => env('CACHE_PREFIX', Str::slug(env('APP_NAME', 'laravel'), '_') . '_cache_'),
 
 ];

@@ -11,7 +11,7 @@ class CacheConnection extends BaseConnection
 {
     public function select($query, $bindings = [], $useReadPdo = true)
     {
-        if (QueryMatcher::checkQueryAcceptable($query)) {
+        if (QueryMatcher::checkQueryAcceptable($query) && config('cacheable.enable')) {
 
             $tableName = QueryMatcher::parseQuery($query);
 
