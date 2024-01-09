@@ -37,9 +37,9 @@ class FileCommitRequest extends FormRequest
     {
         $file = File::find($this->File_id)->first();
         return [
-            'file' => ['required', 'file', 'mimes:doc,docx,txt', 'max:10240'],
+            'file' => ['required', 'file', 'max:10240'],
             'File_id' => [new FileStatusRule(FileStatusEnum::LOCKED())],
-        //   'user_id' => new IsSameValueRule($file->audits()->latest()->first()->user_id),
+            //   'user_id' => new IsSameValueRule($file->audits()->latest()->first()->user_id),
         ];
     }
 }

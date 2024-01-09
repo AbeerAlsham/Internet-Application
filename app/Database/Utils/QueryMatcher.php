@@ -55,4 +55,24 @@ class QueryMatcher
         }
         return $relatedTables; // return an array of related tables or an empty array if none is found
     }
+
+    // a function to parse the query and get the table name for insert, update, delete queries
+    public static function parseChangeQuery($query): ?string
+    {
+        $matches = [];
+        $pattern = '/(insert|update|delete)\s+(?:into|from|)\s+([^\s;]+)/i'; // Regular expression pattern to match the table name after insert, update, delete
+
+        if (preg_match($pattern, $query, $matches)) {
+            $tableName = $matches[2];
+            $tableName = trim($tableName, "'`\""); // Remove quotation marks
+
+            if (str_contains($tableName, '.')) {
+                $parts = explode('.', $tableName);
+                return $parts[0];
+            } else {
+                return $tableName;
+            }
+        }
+        return null; // return null if no table name is found
+    }
 }

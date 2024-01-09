@@ -30,7 +30,7 @@ class FileFreeRequest extends FormRequest
      */
     public function rules()
     {
-        
+
         return [
             'file_ids' => 'required|array',
             'file_ids.*' => [

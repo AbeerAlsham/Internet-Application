@@ -2,6 +2,7 @@
 
 namespace App\Database;
 
+use App\Database\Utils\CacheableFlusher;
 use App\Database\Utils\CacheableRegistry;
 use App\Database\Utils\QueryMatcher;
 use Illuminate\Database\MySqlConnection as BaseConnection;
@@ -9,6 +10,27 @@ use Illuminate\Support\Facades\Cache;
 
 class CacheConnection extends BaseConnection
 {
+    public function insert($query, $bindings = [])
+    {
+        self::queryChangePreprocess($query);
+
+        return parent::insert($query, $bindings);
+    }
+
+    public function update($query, $bindings = [])
+    {
+        self::queryChangePreprocess($query);
+
+        return parent::update($query, $bindings);
+    }
+
+    public function delete($query, $bindings = [])
+    {
+        self::queryChangePreprocess($query);
+
+        return parent::delete($query, $bindings);
+    }
+
     public function select($query, $bindings = [], $useReadPdo = true)
     {
         if (QueryMatcher::checkQueryAcceptable($query) && config('cacheable.enable')) {
@@ -36,5 +58,14 @@ class CacheConnection extends BaseConnection
         }
 
         return parent::select($query, $bindings, $useReadPdo);
+    }
+
+    private static function queryChangePreprocess($query)
+    {
+        $tableName = QueryMatcher::parseChangeQuery($query);
+
+        $baseTableName = CacheableRegistry::getTable($tableName);
+
+        if ($baseTableName) CacheableFlusher::FlushTable($baseTableName);
     }
 }

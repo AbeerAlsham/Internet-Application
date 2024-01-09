@@ -24,4 +24,9 @@ class GroupPolicy
     {
         return $user->is($group->creator);
     }
+
+    public function storeFile(?User $user, Group $group)
+    {
+        return $user->groups->contains($group);
+    }
 }

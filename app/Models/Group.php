@@ -25,6 +25,8 @@ class Group extends Model
 {
     use HasFactory, Cacheable, Auditable, Lift, ValidatesModel;
 
+    protected array $relatedTables = ['group_user'];
+
     #[PrimaryKey]
     public int $id;
 

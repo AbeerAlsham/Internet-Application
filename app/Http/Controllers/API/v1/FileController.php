@@ -18,7 +18,6 @@ use Illuminate\Support\Facades\Storage;
 
 class FileController extends Controller
 {
-
     public function index(Request $request, Group $group): JsonResponse
     {
         $this->authorize('viewAny', $group);
@@ -35,7 +34,7 @@ class FileController extends Controller
 
     public function store(FileStoreRequest $request, Group $group): JsonResponse
     {
-        $this->authorize('create', $group);
+        $this->authorize('storeFile', $group);
         $data = $request->validated();
         $data['user_id'] = auth()->user()->id;
         $data['path'] = $request->file('file')->store('files', 'local');

@@ -11,7 +11,6 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use WendellAdriel\Lift\Attributes\Immutable;
 use WendellAdriel\Lift\Attributes\Cast;
-use WendellAdriel\Lift\Attributes\CreateRules;
 use WendellAdriel\Lift\Attributes\Fillable;
 use WendellAdriel\Lift\Attributes\Hidden;
 use WendellAdriel\Lift\Attributes\PrimaryKey;
@@ -19,8 +18,8 @@ use WendellAdriel\Lift\Attributes\Relations\BelongsToMany;
 use WendellAdriel\Lift\Attributes\Relations\HasMany;
 use WendellAdriel\Lift\Lift;
 
-#[HasMany(File::class)]
-#[BelongsToMany(Group::class)]
+#[HasMany(File::class, 'files')]
+#[BelongsToMany(Group::class, 'groups')]
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable, Lift, ValidatesModel;

@@ -7,7 +7,7 @@ class UserValidation extends ModelValidation
     public function rules()
     {
         return [
-            'name' => ['min:6', 'max:255', 'string'],
+            'name' => ['min:3', 'max:255', 'string'],
             'username' => ['min:4', 'max:255', 'string'],
             'password' => ['min:6', 'max:255'],
             'birthdate' => ['date', 'nullable']

@@ -4,6 +4,7 @@ namespace App\Rules;
 
 use Illuminate\Contracts\Validation\Rule;
 use App\Models\File;
+use Illuminate\Support\Facades\Auth;
 
 class FileRestrictedCheckRule implements Rule
 {
@@ -26,14 +27,20 @@ class FileRestrictedCheckRule implements Rule
      */
     public function passes($attribute, $value)
     {
+
         // Get the file model by id
         $file = File::find($value);
+
+
         // Check if the file exists and is auditable
-        if ($file && $file->auditable) {
+        if ($file && $file->auditable()) {
+
             // Get the last audit event for the file
             $lastAudit = $file->audits()->latest()->first();
+
             // Check if the last audit user is the same as the current user
             if ($lastAudit && $lastAudit->user_id != Auth::id()) {
+
                 // Return false to indicate validation failure
                 return false;
             }

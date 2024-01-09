@@ -42,12 +42,30 @@ class CacheableRegistry
     }
 
     // Get the related tables for a given table if they exist
-    public static function getRelated(string $table): ?array
+    public static function getRelated(?string $table): ?array
     {
         // Check if the table name is null
         if (!is_null($table)) {
             return static::$relatedTables[$table] ?? null;
         }
+        return null;
+    }
+
+    // Get the table name for a given related table 
+    public static function getTable(?string $relatedTable): ?string
+    {
+        // Check if the related table name is null 
+        if (!is_null($relatedTable)) {
+            // Loop through the relatedTables array 
+            foreach (static::$relatedTables as $table => $relatedTables) {
+                // Check if the related table name is in the array of related tables for the current table 
+                if (in_array($relatedTable, $relatedTables)) {
+                    // Return the current table name 
+                    return $table;
+                }
+            }
+        } // Return null if no match is found return null; 
+
         return null;
     }
 }

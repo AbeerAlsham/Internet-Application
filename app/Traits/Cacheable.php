@@ -2,14 +2,20 @@
 
 namespace App\Traits;
 
+use App\Database\Utils\CacheableFlusher;
 use App\Database\Utils\CacheableRegistry;
-use Illuminate\Support\Facades\Cache;
 
 trait Cacheable
 {
     public static function bootCacheable()
     {
-        CacheableRegistry::register((new static)->getTable());
+        $obj = (new static);
+        $tableName = $obj->getTable();
+        CacheableRegistry::register($tableName);
+
+        if (isset($obj->relatedTables)) {
+            CacheableRegistry::registerRelated($tableName, $obj->relatedTables);
+        }
 
         static::saved(function ($model) {
             $model->flushCache();
@@ -26,13 +32,6 @@ trait Cacheable
 
     public function flushCache()
     {
-        Cache::tags($this->getTable())->flush();
-
-        $loadedRelatedTables = CacheableRegistry::getRelated($this->getTable());
-
-        if($loadedRelatedTables)
-            foreach ($loadedRelatedTables as $relatedTable) {
-                Cache::tags($relatedTable)->flush();
-            }
+        CacheableFlusher::FlushTable($this->getTable());
     }
 }

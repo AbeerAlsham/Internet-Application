@@ -17,7 +17,7 @@ use WendellAdriel\Lift\Attributes\Relations\BelongsTo;
 use WendellAdriel\Lift\Lift;
 
 #[BelongsTo(User::class, 'creator')]
-#[BelongsTo(Group::class, 'group')]
+#[BelongsTo(Group::class, 'groups')]
 class File extends Model
 {
     use Cacheable, Lift, Auditable, ValidatesModel;

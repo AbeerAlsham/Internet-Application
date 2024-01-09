@@ -25,7 +25,7 @@ class FileStoreRequest extends FormRequest
     {
         // Check if the file is required, has a valid mime type, and does not exceed a certain size
         return [
-            'file' => ['required', 'file', 'mimes:doc,docx,txt', 'max:10240'], // 10 MB limit
+            'file' => ['required', 'file', 'max:10240'], // 10 MB limit
         ];
     }
 }

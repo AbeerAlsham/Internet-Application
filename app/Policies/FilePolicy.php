@@ -25,11 +25,6 @@ class FilePolicy
         return $user->groups->contains($file->group);
     }
 
-    public function create(User $user, Group $group)
-    {
-        return $user->groups->contains($group);
-    }
-
     public function update(User $user, File $file)
     {
         return $user->is($file->creator);
@@ -39,5 +34,4 @@ class FilePolicy
     {
         return $user->is($file->creator);
     }
-
 }
