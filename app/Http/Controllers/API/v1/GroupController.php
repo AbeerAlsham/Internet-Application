@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API\v1;
 
 use App\Aspects\Transactional;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\v1\AddGroupUserRequest;
 use App\Models\File;
 use App\Models\Group;
 use App\Models\User;
@@ -56,8 +57,9 @@ class GroupController extends Controller
         return $this->okResponse($group->members, 'group users retrieved successfully');
     }
 
-    public function addUser(Request $request, Group $group, User $user): \Illuminate\Http\JsonResponse
+    public function addUser(AddGroupUserRequest $request, Group $group, User $user): \Illuminate\Http\JsonResponse
     {
+        $validated = $request->validated();
         $this->authorize('manage', $group);
         $group->members()->attach($user);
 
