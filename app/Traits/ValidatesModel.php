@@ -11,15 +11,15 @@ trait ValidatesModel
     public static function bootValidatesModel()
     {
         static::creating(function ($model) {
-            self::executeValidation($model,'create');
+            self::executeValidation($model, 'create');
         });
 
         static::updating(function ($model) {
-            self::executeValidation($model,'update');
+            self::executeValidation($model, 'update');
         });
 
         static::deleting(function ($model) {
-            self::executeValidation($model,'delete');
+            self::executeValidation($model, 'delete');
         });
     }
 
@@ -35,6 +35,6 @@ trait ValidatesModel
         $rules = $validation->getRule($rule);
 
         // Validate the model attributes
-        Validator::make($model->toArray(), (array)$rules)->validate();
+        Validator::make($model->attributes, (array)$rules)->validate();
     }
 }

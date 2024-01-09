@@ -17,9 +17,9 @@ class CacheableRegistry
     }
 
     // Check if table name registered
-    public static function isRegistered(string $table): bool
+    public static function isRegistered(?string $table): bool
     {
-        return in_array($table, static::$tables);
+        return  is_null($table) ? false : in_array($table, static::$tables);
     }
 
     // Register the related tables for a given table
